@@ -20,6 +20,7 @@ lua installPackage("https://github.com/wizzydizzy-ctrl/dragons-gate-grinddisarm/
 ## Commands
 
 ```text
+grinddisarm
 grinddisarm start
 grinddisarm stop
 grinddisarm status
@@ -28,7 +29,7 @@ grinddisarm update
 grinddisarm rollback
 ```
 
-Typing just `grinddisarm` shows the version and status.
+Type `grinddisarm` to start or stop. Use `grinddisarm status` to see the version and current progress.
 
 ## What it does
 

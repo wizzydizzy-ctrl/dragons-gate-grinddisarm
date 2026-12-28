@@ -287,16 +287,17 @@ end
 
 function GrindDisarm.command(action)
     action = (action or ""):lower():match("^%s*(.-)%s*$")
+    if action == "" then action = session and "stop" or "start" end
     if action == "start" then return start() end
     if action == "stop" then return GrindDisarm.stop() end
-    if action == "" or action == "status" then
+    if action == "status" then
         if not session then return say("Stopped. Use grinddisarm start inside a Target Room.") end
         local status = ("%s of %s. Disarmed %d. Already unarmed %d."):format(
             targetName(session.index), session.count or "unknown", session.disarmed, session.unarmed)
         if session.waitingForFatigue then status = status .. " Waiting for fatigue." end
         return say(status)
     end
-    say("Use grinddisarm start | stop | status | check | update | rollback.")
+    say("grinddisarm toggles the session. Use grinddisarm start | stop | status | check | update | rollback.")
 end
 
 _G.GrindDisarm = GrindDisarm
