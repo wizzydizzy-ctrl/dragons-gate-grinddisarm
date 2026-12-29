@@ -3,6 +3,7 @@
 -- A failed disarm retries after roundtime. Below 3 fatigue it waits and resumes.
 -- Use grinddisarm status for progress and grinddisarm stop to end the sweep.
 
+local options = ...
 local GrindDisarm = {}
 local session
 local minimumFatigue = 3
@@ -291,6 +292,19 @@ function GrindDisarm.command(action)
     if action == "start" then return start() end
     if action == "stop" then return GrindDisarm.stop() end
     if action == "status" then
+        if type(options) == "table" and options.statusBox then
+            local waiting = session and session.waitingForFatigue
+            local state = waiting and "WAITING" or session and "RUNNING" or "STOPPED"
+            local color = waiting and "yellow" or session and "green" or "red"
+            local rows = { { "Session", state, color } }
+            if session then
+                rows[#rows + 1] = { "Target", ("%s / %s"):format(targetName(session.index), session.count or "Unknown") }
+                rows[#rows + 1] = { "Disarmed", session.disarmed }
+                rows[#rows + 1] = { "Already unarmed", session.unarmed }
+                if waiting then rows[#rows + 1] = { "Waiting for", "Fatigue", "yellow" } end
+            end
+            return options.statusBox("GrindDisarm", options.version, rows)
+        end
         if not session then return say("Stopped. Use grinddisarm start inside a Target Room.") end
         local status = ("%s of %s. Disarmed %d. Already unarmed %d."):format(
             targetName(session.index), session.count or "unknown", session.disarmed, session.unarmed)
