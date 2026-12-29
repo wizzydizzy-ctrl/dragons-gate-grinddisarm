@@ -1,4 +1,4 @@
-local config, makeEngine, makeUpdater, makeDigest, makeStatusBox = ...
+local config, makeEngine, makeUpdater, makeDigest, makeStatusBox, makeStance = ...
 local name = "GrindDisarm"
 local root = getMudletHomeDir() .. "/DragonGateCombat"
 local package = {
@@ -82,7 +82,7 @@ if not config.version then
 end
 
 if entries[name] then entries[name].dispose() end
-makeEngine({ statusBox = makeStatusBox(), version = package.version })
+makeEngine({ statusBox = makeStatusBox(), version = package.version, stance = makeStance() })
 local engine = GrindDisarm
 package.isRunning = engine.isRunning
 package.pauseForUpdate = engine.pauseForUpdate

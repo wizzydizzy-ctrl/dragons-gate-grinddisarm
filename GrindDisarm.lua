@@ -4,6 +4,7 @@
 -- Use grinddisarm status for progress and grinddisarm stop to end the sweep.
 
 local options = ...
+local stance = options and options.stance
 local GrindDisarm = {}
 local session
 local minimumFatigue = 3
@@ -121,6 +122,7 @@ end
 
 local function observe(raw)
     if not session then return end
+    if stance then stance.observe(raw) end
     local line, now = clean(raw):lower(), getEpoch()
     local pending = session.pending
     local delay = tonumber(line:match("^%[([%d.]+) sec%. delay%]$"))
@@ -222,6 +224,7 @@ local function tick()
         end
         return
     end
+    if stance and stance.step("defensive", now) then return end
     if not session.count then return issue("tac", "tac", now) end
     if session.index > session.count then
         return GrindDisarm.stop(("Sweep complete. Disarmed %d. Already unarmed %d."):format(session.disarmed, session.unarmed))
@@ -269,6 +272,7 @@ local function start(previous)
         end
     end
     session.handlers[1] = registerAnonymousEventHandler("sysDisconnectionEvent", function()
+        if stance then stance.reset() end
         GrindDisarm.stop("Disconnected.")
     end)
     session.handlers[2] = registerAnonymousEventHandler("sysDataSendRequest", function(_, command)
@@ -302,6 +306,11 @@ function GrindDisarm.command(action)
                 rows[#rows + 1] = { "Disarmed", session.disarmed }
                 rows[#rows + 1] = { "Already unarmed", session.unarmed }
                 if waiting then rows[#rows + 1] = { "Waiting for", "Fatigue", "yellow" } end
+            end
+            if stance then
+                local current, eligible = stance.status()
+                rows[#rows + 1] = { "Stance eligible", eligible }
+                rows[#rows + 1] = { "Combat stance", current }
             end
             return options.statusBox("GrindDisarm", options.version, rows)
         end

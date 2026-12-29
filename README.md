@@ -31,6 +31,8 @@ grinddisarm rollback
 
 Type `grinddisarm` to start or stop. Use `grinddisarm status` to see the version and current progress.
 
+This script sets Defensive on characters with verified stance eligibility. The status box shows whether the current character is eligible.
+
 ## What it does
 
 GrindDisarm counts the practice targets across all ranks and works through their numbered slots. It retries a failed disarm after roundtime. When a disarm succeeds or the game says the target is already unarmed, it moves on. If a target is out of reach, it advances or retreats within the room and retries.
