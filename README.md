@@ -19,6 +19,8 @@ lua installPackage("https://github.com/wizzydizzy-ctrl/dragons-gate-grinddisarm/
 
 ## Commands
 
+After the script name, use a unique prefix of at least three letters or a singular or plural form. For example, try `grinddisarm stat` or `grinddisarm upd`. Ambiguous prefixes list the available choices.
+
 ```text
 grinddisarm
 grinddisarm start

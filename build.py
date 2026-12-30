@@ -59,7 +59,8 @@ def build(version, output):
     stance = lua_function("CombatStance.lua")
 
     package = output / "GrindDisarm.mpackage"
-    runtime = initialize + f'initialize({{version = "{version}", repository = "{REPO}"}}, {engine}, {updater}, {digest}, {status_box}, {stance})\n'
+    abbreviations = lua_function("CommandAbbreviations.lua")
+    runtime = initialize + f'initialize({{version = "{version}", repository = "{REPO}"}}, {engine}, {updater}, {digest}, {status_box}, {stance}, {abbreviations})\n'
     write_package(package, version, runtime, r"(?i)^grinddisarm(?:[ \t]+(.*))?$")
 
     install = initialize + (
