@@ -124,6 +124,11 @@ local function observe(raw)
     if not session then return end
     if stance then stance.observe(raw) end
     local line, now = clean(raw):lower(), getEpoch()
+    if DGAutoLight and DGAutoLight.waitForLocalLight(session, raw) then
+        session.pending, session.move, session.count = nil, nil, nil
+        session.moves = 0
+        return
+    end
     local pending = session.pending
     local delay = tonumber(line:match("^%[([%d.]+) sec%. delay%]$"))
     if delay then
@@ -198,6 +203,7 @@ local function observe(raw)
 end
 
 local function tick()
+    if session and DGAutoLight and DGAutoLight.waiting(session) then return end
     if not session then return end
     local status, vitals, room = state()
     if status.name ~= session.character or tonumber(room.num) ~= session.room then
