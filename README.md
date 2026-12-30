@@ -45,6 +45,8 @@ A sweep ends when the room’s targets have been checked. It sends no weapon att
 
 `grinddisarm check` checks for a release. `grinddisarm update` verifies and installs it. An active sweep resumes if you are still on the same character in the same room. Stop the sweep before using `grinddisarm rollback` to restore the previous verified release.
 
+With [Dragon’s Gate Core](https://github.com/wizzydizzy-ctrl/dragons-gate-core) installed, `dgcore status` includes this package and `dgcore update` updates it along with the other installed automations.
+
 ## Build
 
 ```sh

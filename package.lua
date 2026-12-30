@@ -1,4 +1,5 @@
-local config, makeEngine, makeUpdater, makeDigest, makeStatusBox, makeStance, makeAbbreviations = ...
+local config, makeEngine, makeUpdater, makeDigest, makeStatusBox, makeStance, makeAbbreviations, makeCoreClient = ...
+local coreClient = makeCoreClient and makeCoreClient()
 local name = "GrindDisarm"
 local root = getMudletHomeDir() .. "/DragonGateCombat"
 local package = {
@@ -31,7 +32,8 @@ local function hash(bytes)
     digest = digest or makeDigest()
     return digest.hex(bytes)
 end
-local updater = makeUpdater(package, { hex = hash })
+local updater = coreClient and coreClient.updater(package, makeUpdater, { hex = hash })
+    or makeUpdater(package, { hex = hash })
 
 if entries[name] and not config.version then return entries[name].run("update") end
 
@@ -82,7 +84,7 @@ if not config.version then
 end
 
 if entries[name] then entries[name].dispose() end
-makeEngine({ statusBox = makeStatusBox(), version = package.version, stance = makeStance() })
+makeEngine({ statusBox = coreClient.call("statusBox", makeStatusBox()), version = package.version, stance = (coreClient.module("makeStance", makeStance))() })
 local engine = GrindDisarm
 package.isRunning = engine.isRunning
 package.pauseForUpdate = engine.pauseForUpdate
@@ -112,7 +114,7 @@ function package.previous()
     if ok and type(value) == "table" then return value end
 end
 
-local abbreviate = makeAbbreviations()
+local abbreviate = coreClient.call("abbreviate", makeAbbreviations())
 local commands = "start stop status/stats help check update rollback"
 
 function package.run(action)
